@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react-swc";
 // ("dev-crd.commutr.in" does not resolve), so in LOCAL DEV this defaults to the EtsCore dev
 // server, which already serves RoleManagement / Menu / RoleMenuMapping / Permissions.
 // => in dev, CRD screens show EtsCore data. Set CRD_API_TARGET=https://<real-crd-host> to change.
-const CRD_API_TARGET = process.env.CRD_API_TARGET ?? "https://dev-core.commutr.in";
+const CRD_API_TARGET = "http://13.205.219.46:5005";
 
 export default defineConfig({
   base: "/crd/",
@@ -14,11 +14,29 @@ export default defineConfig({
   // One React/Redux instance for the whole workspace + pre-bundle them up front,
   // so Vite never re-optimizes mid-session (that causes "useState is not defined").
   cacheDir: "node_modules/.vite-crd",
-  resolve: { dedupe: ["react", "react-dom", "react-redux", "@reduxjs/toolkit", "react-router-dom"] },
-  optimizeDeps: {
-    include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react-redux", "@reduxjs/toolkit", "@reduxjs/toolkit/query", "@reduxjs/toolkit/query/react", "react-router-dom"],
+  resolve: {
+    dedupe: [
+      "react",
+      "react-dom",
+      "react-redux",
+      "@reduxjs/toolkit",
+      "react-router-dom",
+    ],
   },
-  
+  optimizeDeps: {
+    include: [
+      "react",
+      "react-dom",
+      "react-dom/client",
+      "react/jsx-runtime",
+      "react-redux",
+      "@reduxjs/toolkit",
+      "@reduxjs/toolkit/query",
+      "@reduxjs/toolkit/query/react",
+      "react-router-dom",
+    ],
+  },
+
   server: {
     host: "127.0.0.1", // same reason as ETS: avoid IPv6/IPv4 localhost mismatch
     port: 5175,
